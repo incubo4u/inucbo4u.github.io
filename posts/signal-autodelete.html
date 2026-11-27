@@ -1,0 +1,114 @@
+<!-- vim: set nomodeline: -->
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signal Messages Autodelete (The Brutal Way) — incubo4u</title>
+<meta name="colorscheme" content="github_dark_colorblind"></meta>
+<style>
+* {font-family: "SF Mono","Menlo","Monaco","Courier New","monospace",monospace}
+body {background-color: #0d1117; color: #c9d1d9}
+.Special {color: #c9d1d9}
+.-spell {}
+.-markup-raw {font-style: italic; color: #c9d1d9}
+.-markup-quote-markdown {color: #a5d6ff}
+
+html { background-color: #0d1117; }
+body {
+  margin: 0;
+  padding: 2rem 1.25rem 4rem;
+  display: flex;
+  justify-content: center;
+  box-sizing: border-box;
+  background-color: #0d1117;
+  color: #c9d1d9;
+}
+pre {
+  margin: 0;
+  width: 100%;
+  max-width: 84ch;
+  overflow-x: auto;
+  line-height: 1.55;
+  font-size: 15px;
+  tab-size: 4;
+}
+.-markup-raw {
+  font-style: normal;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px dotted #8b949e;
+}
+a:hover {
+  color: #79c0ff;
+  border-bottom-color: #79c0ff;
+}
+a.row-link {
+  display: inline-block;
+  width: 100%;
+  border-bottom: none;
+}
+a.row-link:hover {
+  background-color: #161b22;
+  color: #79c0ff;
+}
+.vim-nav {
+  color: #8b949e;
+}
+.vim-nav a {
+  color: #79c0ff;
+  border-bottom: none;
+}
+.vim-nav a:hover {
+  text-decoration: underline;
+}
+.vim-dim {
+  color: #8b949e;
+}
+@media (max-width: 640px) {
+  body { padding: 1rem 0.75rem 3rem; }
+  pre { font-size: 13px; }
+}
+</style>
+</head>
+<body>
+<pre>
+<span class="vim-nav"><a href="index.html">← ../posts/</a>   <a href="../index.html">← ~/index</a></span>
+
+<span class="-markup-quote-markdown"><span class="Special">&gt;</span><span class="-markup-quote-markdown"><span class="Special">&gt; </span><span class="-spell">Signal Messages Autodelete (The Brutal Way)
+<span class="Special">&gt;&gt; </span>September 2, 2025
+<span class="Special">&gt;&gt; </span>tags: security, privacy, open-source</span>
+</span></span>
+<span class="-spell">I’ve always loved disappearing messages, but their implementation feels a bit
+incomplete When you set a delete timer, it usually starts ticking only after
+the recipient reads the message. Makes sense... but what if I want a message to
+disappear even if nobody opens it?</span> 
+
+<span class="-spell">Signal is open source (♥), which means the client is fully in our hands.
+So let’s add that feature ourselves (⌐■_■)</span>
+
+<span class="-markup-raw">    disclaimer: this is just for fun. don’t use my diff in production,
+<span class="Special">    </span>it’s probably vulnerable or at least not well tested
+
+</span><span class="-spell">First, I added basic slash command support:</span>
+<span class="-markup-raw">    * Created SlashCommandProcessor to parse commands.
+<span class="Special">    </span>* Added SlashCommandListener so ComposeText can talk to ConversationFragment.
+<span class="Special">    </span>* Modified ComposeText to detect and forward slash commands before sending.
+
+</span><span class="-spell">Then I added two commands:</span>
+<span class="-markup-raw">    * /killme Command: Trigger unsend action on all my recent messages.
+<span class="Special">    </span>* /autokill Command: Track auto-deletion timers per thread and schedule deletion immediately after sending.
+
+</span><span class="-spell">Time to test aka run gradle &amp; pray. Mission achieved.</span>
+
+<span class="-spell">source    : <a href="https://github.com/incubo4u/Signal4Fun" target="_blank" rel="noopener">https://github.com/incubo4u/Signal4Fun</a></span>
+
+<span class="-spell">»»---------------------► end</span>
+
+<span class="vim-nav"><a href="index.html">↑ posts/</a>  |  <a href="gmail-tagging.html">gmail-tagging →</a></span>
+
+</pre>
+</body>
+</html>
