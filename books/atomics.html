@@ -12,6 +12,7 @@ body {background-color: #000000; color: #c6c6c6}
 .Special {color: #5fafaf}
 .-spell {}
 
+* { font-family: "Menlo", "DejaVu Sans Mono", "Cascadia Mono", "Consolas", monospace; }
 html { background-color: #000000; }
 body {
   margin: 0;
@@ -25,8 +26,9 @@ body {
 pre {
   margin: 0;
   width: 100%;
-  max-width: 84ch;
-  overflow-x: auto;
+  max-width: 96ch;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
   line-height: 1.55;
   font-size: 12.75px;
   tab-size: 4;
@@ -64,6 +66,17 @@ a.row-link:hover {
 }
 .vim-dim {
   color: #5fafff;
+}
+.banner-cutout {
+  position: relative;
+  display: inline-block;
+}
+.banner-title {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
 }
 @media (max-width: 640px) {
   body { padding: 1rem 0.75rem 3rem; }
